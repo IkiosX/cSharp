@@ -1,56 +1,65 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import React, { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import Nav from "@/components/portfolio/Nav";
+import Hero from "@/components/portfolio/Hero";
+import About from "@/components/portfolio/About";
+import Experience from "@/components/portfolio/Experience";
+import Skills from "@/components/portfolio/Skills";
+import Education from "@/components/portfolio/Education";
+import Languages from "@/components/portfolio/Languages";
+import Contact from "@/components/portfolio/Contact";
+import Footer from "@/components/portfolio/Footer";
+import PrintCV from "@/components/portfolio/PrintCV";
+import { Toaster } from "@/components/ui/sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+export default function App() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 22,
+    mass: 0.4,
+  });
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
+  const [time, setTime] = useState("");
   useEffect(() => {
-    helloWorldApi();
+    const tick = () => {
+      const d = new Date();
+      const opts = {
+        timeZone: "Europe/London",
+        hour: "2-digit",
+        minute: "2-digit",
+      };
+      setTime(new Intl.DateTimeFormat("en-GB", opts).format(d) + " London");
+    };
+    tick();
+    const id = setInterval(tick, 30_000);
+    return () => clearInterval(id);
   }, []);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+    <div className="App grain min-h-screen bg-[#0a0a0a] text-[#fafafa] overflow-x-hidden">
+      <motion.div
+        data-testid="scroll-progress-bar"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[#FF5A36] origin-left z-[60] no-print"
+        style={{ scaleX }}
+      />
 
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <Nav time={time} />
+
+      <main className="relative z-10">
+        <Hero />
+        <About />
+        <Experience />
+        <Skills />
+        <Education />
+        <Languages />
+        <Contact />
+      </main>
+
+      <Footer />
+
+      <PrintCV />
+      <Toaster position="bottom-right" theme="dark" />
     </div>
   );
 }
-
-export default App;
