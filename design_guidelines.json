@@ -1,0 +1,127 @@
+{
+  "project_metadata": {
+    "domain": "Portfolio/Resume",
+    "persona": "Hospitality & Customer Service Professional with a CS Degree",
+    "target_audience": "Recruiters and Hiring Managers",
+    "tone": "Distinctive, Confident, Modern Editorial, High-End"
+  },
+  "theme_and_archetype": {
+    "theme": "Dark",
+    "primary_archetype": "5 (Luxury/Editorial)",
+    "secondary_archetype": "4 (Swiss & High-Contrast)",
+    "rationale": "The user requested a 'Bold creative — dark theme with vibrant accent colors' combined with 'Modern minimalist — clean, light, editorial feel'. We achieve this by using a deep obsidian background with stark, editorial serif typography, paired with a vibrant neon coral accent to represent warmth, hospitality, and energy."
+  },
+  "colors": {
+    "background": {
+      "base": "#0A0A0A",
+      "surface": "#141414",
+      "surface_hover": "#1E1E1E"
+    },
+    "text": {
+      "primary": "#FAFAFA",
+      "secondary": "#A3A3A3",
+      "muted": "#737373"
+    },
+    "accent": {
+      "primary": "#FF5A36",
+      "primary_hover": "#FF7A5C",
+      "glow": "rgba(255, 90, 54, 0.5)"
+    },
+    "border": {
+      "default": "#2A2A2A",
+      "focus": "#FF5A36"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "'Fraunces', serif",
+      "body": "'Familjen Grotesk', sans-serif"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl lg:text-8xl tracking-tighter leading-none",
+      "h2": "text-3xl md:text-5xl tracking-tight leading-tight",
+      "h3": "text-xl md:text-2xl tracking-tight",
+      "body": "text-base md:text-lg leading-relaxed text-secondary",
+      "overline": "text-xs uppercase tracking-[0.2em] text-accent-primary"
+    },
+    "rules": {
+      "headings": "Never use bold generic sans-serifs for headings. Rely on Fraunces with tight letter spacing.",
+      "alignment": "Left-align massive typography for a structured editorial look. Do not center everything."
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous Spacing. Treat the layout like a high-end magazine spread.",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "section_spacing": "py-24 md:py-32",
+    "grid_system": {
+      "bento": "Use an asymmetrical bento grid for the Skills section (e.g., grid-cols-1 md:grid-cols-8 gap-6).",
+      "timeline": "For Experience, use a 12-column grid where the Year takes 3 columns and the Details take 9 columns."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "Solid accent background (#FF5A36), dark text, rounded-none or very slight rounding (rounded-sm). Hover state triggers a subtle lift and glow.",
+      "secondary": "Transparent background, 1px border (#2A2A2A), primary text. Hover: border changes to #FAFAFA.",
+      "data_testid": "Ensure all buttons have specific data-testid attributes (e.g., 'download-cv-btn', 'contact-submit-btn')."
+    },
+    "hero": {
+      "structure": "Split layout. Left: Massive H1 name (Mohabbat Khan), Subheading (Customer Service & Production), Tagline. Right/Center: Floating abstract 3D initial avatar.",
+      "background": "Use the subtle neon coral textured background image with a dark overlay to maintain text contrast."
+    },
+    "experience_timeline": {
+      "structure": "Editorial list layout. No generic 'card' boxes. Left side: Timeline year in large Fraunces font. Right side: Job title, Company, details in Familjen Grotesk. Separate items with a 1px top border (#2A2A2A)."
+    },
+    "skills_grid": {
+      "structure": "Asymmetrical Bento grid. Dark surfaces (#141414) with subtle inner borders (1px solid #2A2A2A). Group skills logically (e.g., POS & Tech, Hospitality, Soft Skills)."
+    },
+    "languages": {
+      "structure": "Clean typography list with visual proficiency indicators (e.g., 5 small squares/circles per language, filled with #FF5A36 based on fluency level)."
+    },
+    "contact_form": {
+      "structure": "Minimalist inputs. Use border-b only (like an elegant fill-in-the-blank form) rather than full boxed inputs. No backend, use mailto: for form action or simple client-side success message.",
+      "fields": "Name, Email, Message."
+    }
+  },
+  "motion_and_interaction": {
+    "scrolling": "Use `@studio-freight/react-lenis` for smooth, momentum-based scrolling. This is mandatory for the 'high-end editorial' feel.",
+    "animations": "Use `framer-motion` for staggered entrance animations (fade up with slight Y-axis transform).",
+    "hover_states": "Interactive elements must have distinct hover states. Use `hover:text-accent-primary` or subtle scale transforms."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "Profile Avatar",
+        "url": "https://static.prod-images.emergentagent.com/jobs/f6cf8edf-36fc-4717-9dbd-b271f64716ba/images/5ee85f049c4d0268d7dfd4b5e8863fff30d59d2af7b4db1e7b38489315d50087.png",
+        "description": "Minimalist 3D abstract illustration of the letter 'M' in warm coral lighting. Use this in the Hero section."
+      },
+      {
+        "category": "Background Texture",
+        "url": "https://static.prod-images.emergentagent.com/jobs/f6cf8edf-36fc-4717-9dbd-b271f64716ba/images/e6e961f156733b0a7b20c3f47f19146b8ed6275fe65380f7106c7a90917b6bf4.png",
+        "description": "Dark cinematic abstract texture with subtle neon coral light bleeding. Use as an absolute background in the Hero section with a dark overlay (bg-black/80)."
+      }
+    ],
+    "icons": "Use `lucide-react` for clean, minimal icons. Adjust stroke-width to 1.5 for a more refined look."
+  },
+  "testing": {
+    "requirements": [
+      "All interactive elements must include a data-testid attribute.",
+      "Hero Download button: data-testid='hero-download-cv'",
+      "Contact form inputs: data-testid='contact-name-input', data-testid='contact-email-input', data-testid='contact-message-input'",
+      "Contact form submit: data-testid='contact-submit-btn'",
+      "Navigation links: data-testid='nav-link-experience', etc."
+    ]
+  },
+  "dependencies_to_install": [
+    "framer-motion",
+    "@studio-freight/react-lenis",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "instructions_to_main_agent": [
+    "Load Google Fonts: Fraunces (weights 300, 400, 600) and Familjen Grotesk (weights 400, 500).",
+    "Do not use generic Shadcn cards for layout. Construct custom layouts using raw div elements with Tailwind for the editorial, grid-based aesthetic.",
+    "Implement the SmoothScroll component wrapping the entire app using react-lenis.",
+    "Ensure perfect contrast ratios. Text must remain highly legible against the dark background."
+  ]
+}
